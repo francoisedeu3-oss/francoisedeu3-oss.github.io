@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tony 的个人网站，收录设计、独立开发作品和随笔。">
+  <meta name="theme-color" content="#f3eddf">
+  <link rel="icon" href="tony-logo.svg" type="image/svg+xml">
+  <title>Tony · 个人网站</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f3eddf;
+      --board: #e8dfce;
+      --ink: #181613;
+      --muted: #585047;
+      --red: #c4291d;
+      --line: #a79e8e;
+      --body: "Inter", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --display: "Archivo Black", "Arial Black", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      --mono: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    button, summary { cursor: pointer; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+    h1, h2, p, figure { margin: 0; }
+    .wrap { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
+    section[id] { scroll-margin-top: 21px; }
+    .arrow { font-family: "Segoe UI Symbol", sans-serif; font-weight: 400; }
+    .skip { position: absolute; z-index: 3; top: 10px; left: 10px; padding: 10px; background: var(--paper); transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+
+    .header-inner {
+      min-height: 78px; display: grid; grid-template-columns: 1fr auto 1fr;
+      align-items: center; gap: 20px; border-bottom: 2px solid var(--ink);
+    }
+    .brand { display: inline-flex; align-items: center; justify-self: start; gap: 10px; }
+    .brand img { display: block; width: 40px; height: 40px; }
+    .brand-name { font-family: var(--display); font-size: 23px; font-weight: 900; line-height: 1; letter-spacing: -.075em; }
+    .nav { display: flex; gap: clamp(20px, 3.2vw, 48px); align-items: center; font-size: 14px; font-weight: 700; }
+    .nav a, .footer a { padding-block: 8px; white-space: nowrap; }
+    .nav a:hover, .footer a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 5px; }
+    .button {
+      display: inline-flex; min-height: 46px; gap: 14px; align-items: center; justify-content: center;
+      padding: 10px 15px; border: 1px solid currentColor; background: transparent;
+      font-size: 14px; font-weight: 750; line-height: 1.3; white-space: nowrap;
+      transition: background-color .18s, color .18s, border-color .18s;
+    }
+    .button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .button.primary { border-color: var(--red); background: var(--red); color: #fff; }
+    .button.primary:hover { border-color: var(--ink); background: var(--ink); }
+    .header-contact { min-height: 37px; justify-self: end; padding: 7px 11px; }
+    .button.primary:focus-visible { outline-color: var(--ink); }
+
+    .hero {
+      display: grid; grid-template-columns: .94fr 1.06fr; align-items: center; gap: clamp(18px, 3.8vw, 58px);
+      padding-block: clamp(25px, 3vw, 44px); border-bottom: 2px solid var(--ink);
+    }
+    .hero-copy { padding-block: 12px; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 9px;
+      color: var(--red); font-size: 14px; font-weight: 800; letter-spacing: .12em;
+    }
+    .eyebrow::before { content: ""; width: 9px; height: 9px; background: var(--red); }
+    h1 {
+      margin: .10em 0 .11em; font-family: var(--display); font-size: clamp(52px, 12.5vw, 185px); font-weight: 900;
+      line-height: .96; letter-spacing: -.095em;
+    }
+    .hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 23px; }
+    .poster {
+      position: relative; isolation: isolate; display: grid; place-items: center; overflow: hidden;
+      aspect-ratio: 1.25; border: 1px solid var(--ink); background: var(--board);
+    }
+    .poster::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background-image: linear-gradient(90deg, #18161326 1px, transparent 1px),
+        linear-gradient(#18161323 1px, transparent 1px);
+      background-position: center; background-size: 12.5% 16.6667%;
+      mask-image: linear-gradient(150deg, #000 0%, #0008 46%, transparent 76%);
+    }
+    .poster::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: var(--ink); clip-path: polygon(0 100%, 0 83%, 27% 100%);
+    }
+    .poster-ring {
+      position: absolute; width: 62%; aspect-ratio: 1; left: 20%; top: 50%; transform: translateY(-50%);
+      border: 1px solid #1816138c; border-radius: 50%;
+    }
+    .poster-disc {
+      position: absolute; inset: 11% 11% auto auto; width: 29%; aspect-ratio: 1; border-radius: 50%; background: var(--ink);
+    }
+    .poster-strike {
+      position: absolute; inset: 0; background: var(--red); clip-path: polygon(74% 89%, 100% 81%, 100% 86%, 74% 94%);
+    }
+    .poster-axis { position: absolute; width: 84%; height: 1px; background: #18161373; rotate: -22deg; }
+    .poster-mark { position: absolute; top: 50%; left: 50%; display: block; width: 72%; height: auto; transform: translate(-50%, -50%); }
+    .register { position: absolute; width: 13px; height: 13px; border: 1px solid var(--ink); }
+    .register-start { left: 16px; top: 16px; border-right: 0; border-bottom: 0; }
+    .register-end { right: 16px; bottom: 16px; border-top: 0; border-left: 0; }
+
+    .section { padding-block: clamp(30px, 4vw, 53px); border-bottom: 2px solid var(--ink); }
+    .section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; }
+    .section-title {
+      display: flex; align-items: center; gap: .38em; font-size: clamp(30px, 4.25vw, 58px);
+      font-weight: 900; line-height: 1.1; letter-spacing: -.075em;
+    }
+    .section-title::before {
+      content: ""; width: .32em; height: .66em; flex: none; background: var(--red); transform: skew(-15deg);
+    }
+    .section-intro { color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+    .project {
+      display: flex; min-width: 0; flex-direction: column; padding: 0; text-align: start;
+      border: 1px solid var(--ink); background: transparent;
+      transition: background-color .18s, color .18s, box-shadow .18s;
+    }
+    .project:hover { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--red); }
+    .tile { position: relative; isolation: isolate; display: grid; width: 100%; height: clamp(135px, 17vw, 230px); place-items: center; overflow: hidden; border-bottom: 1px solid var(--ink); }
+    .tile-notes { background: var(--red); }
+    .tile-notes::before, .tile-notes::after, .tile-guide::before, .tile-guide::after {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+    }
+    .tile-notes::before { background: var(--ink); clip-path: polygon(0 100%, 0 77%, 66% 0, 100% 0, 100% 20%, 31% 100%); }
+    .tile-notes::after { background: var(--paper); clip-path: polygon(0 17%, 38% 0, 49% 0, 0 22%); }
+    .preview-window { display: grid; width: 60%; max-width: 208px; aspect-ratio: 1.75; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); transform: rotate(-12deg); box-shadow: 6px 6px 0 #18161380; }
+    .window-bar { align-self: start; padding: 4px 8px; border-bottom: 1px solid var(--ink); font-size: clamp(8px, 1.1vw, 13px); font-weight: 900; }
+    .window-content { align-self: center; display: grid; gap: 7px; padding: 6px 9px; }
+    .window-line { height: 3px; width: 76%; background: var(--ink); }
+    .window-line:nth-child(2) { width: 58%; background: var(--red); }
+    .window-line:nth-child(3) { width: 69%; }
+    .tile-timer { background: var(--ink); color: var(--paper); }
+    .timer-ring { position: absolute; width: 46%; max-width: 170px; aspect-ratio: 1; border: 2px solid var(--red); border-radius: 50%; }
+    .timer-ring::after { content: ""; position: absolute; inset: 8%; border: 1px solid #f3eddf66; border-radius: 50%; }
+    .timer-dial { position: absolute; top: 0; bottom: 0; width: 1px; transform: rotate(42deg); background: #f3eddf5e; }
+    .timer-preview { position: relative; padding-inline: 8px; background: var(--ink); font: 900 clamp(32px, 4.1vw, 63px)/1 var(--mono); letter-spacing: -.09em; }
+    .tile-guide { background: var(--board); }
+    .tile-guide::before { background: var(--red); clip-path: polygon(100% 0, 100% 100%, 34% 100%); }
+    .tile-guide::after { background: var(--ink); clip-path: polygon(0 100%, 0 73%, 65% 100%); }
+    .book-preview {
+      display: flex; width: 38%; max-width: 134px; aspect-ratio: .92; flex-direction: column; justify-content: space-between;
+      gap: 6px; padding: 9px 9px 9px 13px; background: var(--paper); color: var(--ink);
+      border: 1px solid var(--ink); border-left: 5px solid var(--ink);
+      box-shadow: 5px 5px 0 #18161352; transform: rotate(12deg);
+    }
+    .book-preview b { font-family: var(--display); font-size: clamp(12px, 2vw, 27px); line-height: .95; letter-spacing: -.065em; }
+    .book-preview i { width: 61%; height: 24%; background: var(--red); clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+    .project-text { position: relative; display: grid; width: 100%; gap: 6px; padding: 13px 36px 15px 13px; }
+    .project-title { font-size: clamp(16px, 1.5vw, 21px); font-weight: 850; line-height: 1.45; }
+    .project-desc { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .project:hover .project-desc { color: var(--paper); }
+    .project-text .arrow { position: absolute; right: 12px; top: 13px; color: var(--red); font-size: 18px; }
+    .project:hover .arrow { color: var(--paper); }
+
+    .notes { list-style: none; margin: 17px 0 0; padding: 0; }
+    .notes li { border-top: 1px solid var(--line); }
+    .note {
+      display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) auto 23px; align-items: center; gap: 20px;
+      border: 0; padding: 15px 9px; background: transparent; text-align: start;
+      transition: background-color .18s, color .18s;
+    }
+    .note:hover { background: var(--ink); color: var(--paper); }
+    .note-title { font-size: 16px; font-weight: 750; }
+    .note time { color: var(--muted); font: 13px var(--mono); white-space: nowrap; }
+    .note .arrow { justify-self: end; color: var(--red); }
+    .note:hover time, .note:hover .arrow { color: var(--paper); }
+
+    .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; }
+    .about p { max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .about p + p { margin-top: 9px; }
+    .contact {
+      position: relative; isolation: isolate; display: flex; justify-content: space-between; align-items: center;
+      gap: 24px; overflow: hidden; margin-block: 26px; padding: clamp(20px, 4vw, 43px);
+      background: var(--red); color: #fff;
+    }
+    .contact::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: var(--ink); clip-path: polygon(100% 0, 100% 100%, 56% 100%, 89% 0);
+    }
+    .contact h2 { font-size: clamp(29px, 4.2vw, 57px); font-weight: 900; line-height: 1.08; letter-spacing: -.07em; }
+    .contact p { margin-top: 8px; font-size: 14px; line-height: 1.6; }
+    .contact .button { border-color: var(--paper); background: var(--paper); color: var(--ink); }
+    .contact .button:hover { border-color: #fff; background: #fff; color: var(--red); }
+    .contact .button:focus-visible { outline-color: #fff; }
+    .footer-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 2px solid var(--ink); }
+    .footer { color: var(--muted); font-size: 13px; }
+
+    dialog { width: min(580px, calc(100% - 36px)); max-height: 85vh; padding: 0; border: 2px solid var(--ink); color: var(--ink); background: var(--paper); box-shadow: 8px 8px 0 var(--red); }
+    dialog::backdrop { background: #181613a6; }
+    body:has(dialog[open]) { overflow: hidden; }
+    .dialog-inner { position: relative; padding: 34px; }
+    .dialog-close { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 1px solid var(--ink); background: transparent; font-size: 22px; line-height: 1; }
+    .dialog-close:hover { background: var(--ink); color: var(--paper); }
+    .dialog-meta { margin-bottom: 9px; color: var(--red); font-size: 13px; font-weight: 750; }
+    .dialog-title { padding-right: 23px; font-size: 30px; line-height: 1.3; letter-spacing: -.055em; }
+    .dialog-body { margin-top: 17px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .dialog-body p + p { margin-top: 14px; }
+
+    @media (max-width: 950px) {
+      .wrap { width: calc(100% - 64px); }
+      .hero-copy > p:not(.eyebrow) { font-size: 15px; }
+      .project-text { padding-left: 10px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { width: calc(100% - 34px); }
+      .header-inner { min-height: 58px; grid-template-columns: auto 1fr auto; gap: 10px; }
+      .brand { gap: 3px; }
+      .brand img { width: 28px; height: 28px; }
+      .brand-name { font-size: 18px; }
+      .nav { justify-content: center; gap: clamp(10px, 3vw, 19px); font-size: 13px; }
+      .header-contact { min-height: 33px; gap: 5px; padding: 5px 7px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; }
+      .hero-copy { padding-block: 5px 0; }
+      h1 { font-size: clamp(74px, 23.5vw, 152px); }
+      .hero-actions { margin-top: 17px; }
+      .poster { aspect-ratio: 1.33; }
+      .poster-mark { width: 66%; }
+      .projects { grid-template-columns: 1fr; }
+      .tile { height: clamp(158px, 46vw, 227px); }
+      .book-preview b { font-size: 21px; }
+      .timer-preview { font-size: 49px; }
+      .note { gap: 7px; padding-inline: 4px; }
+      .note time { font-size: 11px; }
+      .about { grid-template-columns: 1fr; gap: 15px; }
+      .contact { flex-wrap: wrap; }
+      .contact::before { clip-path: polygon(100% 60%, 100% 100%, 61% 100%); }
+      .dialog-inner { padding: 29px 20px; }
+    }
+    @media (max-width: 340px) {
+      .header-inner { gap: 7px; }
+      .nav { gap: 8px; }
+      .header-contact .arrow { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Tony，返回首页">
+        <img src="tony-logo.svg" alt="" width="40" height="40">
+        <span class="brand-name">TONY</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#work">作品</a>
+        <a href="#writing">随笔</a>
+        <a href="#about">关于</a>
+      </nav>
+      <a class="button header-contact" href="#contact">联系我 <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <p class="eyebrow">设计与独立开发</p>
+        <h1 id="intro-title">TONY</h1>
+        <p>我喜欢把想法做成简单、好用的工具，<br>也在这里记录做东西时学到的事。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#work">看作品 <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="button" href="#about">关于我 <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="poster">
+        <span class="poster-ring" aria-hidden="true"></span>
+        <span class="poster-axis" aria-hidden="true"></span>
+        <span class="poster-disc" aria-hidden="true"></span>
+        <span class="poster-strike" aria-hidden="true"></span>
+        <span class="register register-start" aria-hidden="true"></span>
+        <span class="register register-end" aria-hidden="true"></span>
+        <img class="poster-mark" src="tony-logo.svg" alt="Tony 的字母 T 标志，由红色斜梁和黑色柱体构成" width="320" height="320">
+      </figure>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 class="section-title" id="work-title">精选作品</h2>
+        <p class="section-intro">从日常遇到的小问题出发，做一些自己也愿意用的东西。</p>
+      </div>
+      <!-- 在这里修改作品卡片，在页面末尾的同名模板中修改详情。 -->
+      <div class="projects">
+        <button class="project" type="button" data-detail="work-notes">
+          <span class="tile tile-notes" aria-hidden="true">
+            <span class="preview-window">
+              <span class="window-bar">工作台</span>
+              <span class="window-content"><i class="window-line"></i><i class="window-line"></i><i class="window-line"></i></span>
+            </span>
+          </span>
+          <span class="project-text"><span class="project-title">日常工作台</span><span class="project-desc">把任务、笔记和每周回顾放到同一页。</span><span class="arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="project" type="button" data-detail="work-timer">
+          <span class="tile tile-timer" aria-hidden="true">
+            <span class="timer-ring"></span><span class="timer-dial"></span><span class="timer-preview">25:00</span>
+          </span>
+          <span class="project-text"><span class="project-title">一刻专注</span><span class="project-desc">打开就能用的极简专注计时器。</span><span class="arrow" aria-hidden="true">↗</span></span>
+        </button>
+        <button class="project" type="button" data-detail="work-guide">
+          <span class="tile tile-guide" aria-hidden="true">
+            <span class="book-preview"><b lang="en">Small<br>Details</b><i></i></span>
+          </span>
+          <span class="project-text"><span class="project-title">界面设计手册</span><span class="project-desc">记录那些容易被忽略的界面细节。</span><span class="arrow" aria-hidden="true">↗</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="writing" aria-labelledby="writing-title">
+      <h2 class="section-title" id="writing-title">最近随笔</h2>
+      <ul class="notes">
+        <li><button class="note" type="button" data-detail="note-start"><span class="note-title">先把第一版做出来</span><time datetime="2026-11-18">2026.11.18</time><span class="arrow" aria-hidden="true">↗</span></button></li>
+        <li><button class="note" type="button" data-detail="note-less"><span class="note-title">设计里，什么可以删掉？</span><time datetime="2026-10-25">2026.10.25</time><span class="arrow" aria-hidden="true">↗</span></button></li>
+        <li><button class="note" type="button" data-detail="note-week"><span class="note-title">我的十分钟每周回顾</span><time datetime="2026-09-30">2026.09.30</time><span class="arrow" aria-hidden="true">↗</span></button></li>
+      </ul>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">关于我</h2>
+      <div>
+        <p>我是 Tony，做设计，也写代码。让我最有动力的事，是把一个模糊的想法变成自己和别人每天都能用上的东西。</p>
+        <p>工作之外，我喜欢逛书店、散步，偶尔给自己做点小工具。这个网站收着其中几件，也给随手记下的想法留了个位置。</p>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">联系我</h2>
+        <p>想聊聊设计、合作，或只是打个招呼？欢迎来信。</p>
+      </div>
+      <!-- 发布前将下面的示例邮箱换成你的地址。 -->
+      <a class="button" href="mailto:hello@example.com">发邮件 <span class="arrow" aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><span>© 2026 Tony</span><a href="#top">回到顶部 <span class="arrow" aria-hidden="true">↑</span></a></div>
+  </footer>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="关闭详情" autofocus>×</button></form>
+      <p class="dialog-meta" id="detail-meta"></p>
+      <h2 class="dialog-title" id="detail-title"></h2>
+      <div class="dialog-body" id="detail-body"></div>
+    </div>
+  </dialog>
+
+  <template id="work-notes" data-title="日常工作台" data-meta="作品 · 工作流">
+    <p>一忙起来，我就容易忘记任务散在哪个文档里。我把本周任务、临时笔记和回顾摆到同一个页面，打开后就能接着做。</p>
+    <p>任务只分成待做、进行中和完成三类。周五我会把完成的事收进回顾，再从剩下的任务里挑出下周最想推进的一两件。</p>
+  </template>
+  <template id="work-timer" data-title="一刻专注" data-meta="作品 · 网页工具">
+    <p>做这个计时器时，我把第一屏留给了数字和开始按钮。选择 25 分钟后就可以做手头的事，中途有事也可以暂停。</p>
+    <p>侧栏、历史和统计都留在了草稿里。我更想让它像桌上的厨房计时器一样，伸手就能用。</p>
+  </template>
+  <template id="work-guide" data-title="界面设计手册" data-meta="作品 · 设计笔记">
+    <p>这本手册从一次改表单开始。用户输错时会看到什么，提交之后还能不能改，一张空白列表该提供什么入口？这些小决定会影响人能不能顺利做完眼前的事。</p>
+    <p>我给每个例子都加上了一个真实的使用情境，方便回头检查做法是不是适合手上的项目。</p>
+  </template>
+  <template id="note-start" data-title="先把第一版做出来" data-meta="随笔 · 2026.11.18">
+    <p>做一个新工具时，我常常在功能清单上花太久。后来我给自己定了一个更小的目标：今天结束之前，让自己能走完一遍最常用的操作。</p>
+    <p>第一次用的时候，问题会变得具体。哪一步多余，哪一句看不懂，哪些本来没想加的小动作却反复要做。第二版就从这些地方下手。</p>
+  </template>
+  <template id="note-less" data-title="设计里，什么可以删掉？" data-meta="随笔 · 2026.10.25">
+    <p>整理一张拥挤的页面时，我会先标出用户需要做的事，再看看每个按钮和每行文字帮到了哪一步。没找到理由留下来的元素，可以先从草稿里拿掉。</p>
+    <p>有些文字越短，操作反而越难。比如删除之后是否能恢复，这句提示通常比一整段欢迎语更值得留在界面上。</p>
+  </template>
+  <template id="note-week" data-title="我的十分钟每周回顾" data-meta="随笔 · 2026.09.30">
+    <p>周五下班前，我花十分钟写下三个答案：这周完成了什么，哪件事卡得最久，下周先做什么。</p>
+    <p>答案不需要写成总结。只要周一打开本子时，能从上周留下的那句话继续往下做，就已经够用了。</p>
+  </template>
+
+  <script>
+    const dialog = document.querySelector("#detail-dialog");
+    const detailTitle = document.querySelector("#detail-title");
+    const detailMeta = document.querySelector("#detail-meta");
+    const detailBody = document.querySelector("#detail-body");
+    let activeTrigger;
+
+    document.querySelectorAll("[data-detail]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const detail = document.getElementById(button.dataset.detail);
+        activeTrigger = button;
+        detailTitle.textContent = detail.dataset.title;
+        detailMeta.textContent = detail.dataset.meta;
+        detailBody.replaceChildren(detail.content.cloneNode(true));
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => activeTrigger?.focus());
+  </script>
+</body>
+</html>
